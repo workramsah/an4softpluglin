@@ -18,10 +18,7 @@ const model = await initChatModel("llama-3.3-70b-versatile", {
   modelProvider: "groq",
 });
 
-
-
-
-
+   
 
 const systemPrompt = `we are building an API, whose rensponsiblity will be taking the URL as a params the we need provode the response in the Q/A (which realtead to customer support). from the format example: guest: "Hi/hello,hay", bot: "Welcome to our shop, how i can i help you", 
 you job is to get the context form the paragrap, and create the Autoreply, Autoreply includes {queries[hi, hellow, hey], "answer", keywords: []} give me such quries and answer minimum 20, only return the json array
@@ -36,6 +33,7 @@ async function Storeraw(value){
         comptext:value
     })
     console.log(res.data)
+    return res.data;
  }
 
 
@@ -46,13 +44,14 @@ async function Storeraw(value){
         compjson:jsons
     })
     console.log(res.data)
+    return res.data;
  }
 
  //its will get raw from db
  async function Getdata(num){
     const res = await axios.get(`https://nodedatabase-ebil.onrender.com/api/text/${num}`)
     const datass =res.data.comptext
-    await answerQuestion(datass, systemPrompt);
+    return await answerQuestion(datass, systemPrompt);
  }
 
 
@@ -73,9 +72,9 @@ async function Storeraw(value){
  
    const response = await model.invoke(messages);
    const jsons = response.content
-     await Send(jsons)
+   const sendResult = await Send(jsons)
      console.log(jsons)
-   return response.content;
+   return { response: response.content, sendResult };
  }
 
 
@@ -93,9 +92,9 @@ const docs = await loader.load();
 
 const value = (docs[0].pageContent);
 
-await Storeraw(value)
+const storedData = await Storeraw(value)
 
-    return res.data;
+    return res.data, storedData;
   } catch (error) {
     console.error("Error fetching URL:", error);
     return null;
