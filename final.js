@@ -74,7 +74,7 @@ async function Storeraw(value){
    const jsons = response.content
    const sendResult = await Send(jsons)
      console.log(jsons)
-   return { response: response.content, sendResult };
+   return sendResult ;
  }
 
 
@@ -101,7 +101,7 @@ const storedData = await Storeraw(value)
   }
 }
 
-// API endpoint: GET /json/:id
+// API to get text
 app.get('/urlss/:id', async function jsonParse (req, res) {
     try {
         const {id} = req.params;
@@ -115,7 +115,7 @@ app.get('/urlss/:id', async function jsonParse (req, res) {
 
 
 
-// API endpoint: GET /json/:id
+// API to get jons data
 app.get('/jsonss/:id', async function jsonParse (req, res) {
     try {
         const {id} = req.params;
